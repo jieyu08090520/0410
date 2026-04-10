@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        body {
+            /* 質感灰階風格 (Light Grayscale) */
+            background-color: #f4f4f5;
+            background-image:
+                linear-gradient(rgba(0, 0, 0, 0.04) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(0, 0, 0, 0.04) 1px, transparent 1px);
+            background-size: 40px 40px;
+            background-position: center center;
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            margin: 0;
+            height: 100vh;
+            padding: 2rem;
+            box-sizing: border-box;
+            display: flex;
+            justify-content: center;
+            color: #27272a;
+        }
+        .layout {
+            display: flex;
+            width: 100%;
+            max-width: 1500px;
+            height: 100%;
+            gap: 1.5rem;
+        }
+        .sidebar {
+            flex: 0 0 320px;
+            background: #ffffff;
+            border: 1px solid #e4e4e7;
+            border-radius: 16px;
+            padding: 2rem 1.5rem;
+            display: flex;
+            flex-direction: column;
+            height: 100%;
+            box-sizing: border-box;
+            box-shadow: 0 15px 35px -10px rgba(0, 0, 0, 0.05);
+        }
+        h1 {
+            font-size: 1.5rem;
+            font-weight: 600;
+            margin: 0 0 1rem 0;
+            color: #18181b;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            letter-spacing: 0.5px;
+        }
+        h1::before {
+            content: '';
+            display: inline-block;
+            width: 12px;
+            height: 12px;
+            background: #a1a1aa; /* 灰階搭色 */
+            border-radius: 50%;
+            box-shadow: 0 0 10px rgba(161, 161, 170, 0.4);
+        }
+        .student-info {
+            font-size: 0.95rem;
+            font-weight: 500;
+            color: #52525b;
+            margin-bottom: 1.5rem;
+            padding-bottom: 1.5rem;
+            border-bottom: 1px solid #e4e4e7;
+        }
+        .student-info span {
+            color: #18181b;
+            font-family: monospace;
+            background: #f4f4f5;
+            padding: 4px 8px;
+            border-radius: 6px;
+            border: 1px solid #d4d4d8;
+        }
+        ul {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+            display: flex;
+            flex-direction: column;
+            gap: 0.6rem;
+            overflow-y: auto;
+            padding-right: 8px;
+            padding-bottom: 2rem;
+        }
+        li {
+            background: transparent;
+        }
+        a {
+            display: block;
+            padding: 0.85rem 1rem;
+            color: #52525b;
+            text-decoration: none;
+            font-size: 0.9rem;
+            font-weight: 500;
+            border-radius: 10px;
+            border: 1px solid transparent;
+            transition: all 0.2s ease;
+        }
+        a:hover, a:focus {
+            color: #18181b;
+            background: #f4f4f5; /* Zinc 100 */
+            border: 1px solid #e4e4e7;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+        }
+        /* Webkit 自訂捲軸 */
+        ul::-webkit-scrollbar { width: 4px; }
+        ul::-webkit-scrollbar-track { background: transparent; }
+        ul::-webkit-scrollbar-thumb { background: #d4d4d8; border-radius: 4px; }
+        ul::-webkit-scrollbar-thumb:hover { background: #a1a1aa; }
+        
+        .viewer-container {
+            flex: 1;
+            background: #ffffff;
+            border-radius: 16px;
+            border: 1px solid #e4e4e7;
+            box-shadow: 0 15px 35px -10px rgba(0, 0, 0, 0.05);
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+        }
+        .viewer-header {
+            height: 48px;
+            background: #fafafa;
+            border-bottom: 1px solid #e4e4e7;
+            display: flex;
+            align-items: center;
+            padding: 0 1.2rem;
+        }
+        .window-controls {
+            display: flex;
+            gap: 8px;
+            width: 80px;
+        }
+        .dot { width: 12px; height: 12px; border-radius: 50%; }
+        .dot.red { background: #d4d4d8; border: 1px solid #a1a1aa; }
+        .dot.yellow { background: #e4e4e7; border: 1px solid #d4d4d8; }
+        .dot.green { background: #f4f4f5; border: 1px solid #e4e4e7; }
+        .viewer-title {
+            flex: 1;
+            text-align: center;
+            font-size: 0.85rem;
+            color: #a1a1aa;
+            font-family: monospace;
+            margin-right: 80px;
+        }
+        iframe {
+            flex: 1;
+            border: none;
+            background: #ffffff;
+        }
+    </style>
+</head>
+<body>
+    <div class="layout">
+        <aside class="sidebar">
+            <h1>Vue.js 學習歷程</h1>
+            <div class="student-info">學號：<span>413730994</span></div>
+            <ul>
+                <li><a href="ex1/index.html" target="viewer">ex1 (我的第一個 Vue 頁面)</a></li>
+                <li><a href="ex2/index.html" target="viewer">ex2 (資料顯示)</a></li>
+                <li><a href="ex3/index.html" target="viewer">ex3 (點擊事件與方法)</a></li>
+                <li><a href="ex4/index.html" target="viewer">ex4 (雙向綁定 v-model)</a></li>
+                <li><a href="ex5/index.html" target="viewer">ex5 (條件渲染 v-if)</a></li>
+                <li><a href="ex6/index.html" target="viewer">ex6 (列表渲染 v-for)</a></li>
+                <li><a href="ex7/index.html" target="viewer">ex7 (計算屬性 computed)</a></li>
+                <li><a href="ex8/index.html" target="viewer">ex8 (動態樣式與類別)</a></li>
+                <li><a href="ex9/index.html" target="viewer">ex9 (綜合練習：待辦事項清單)</a></li>
+            </ul>
+        </aside>
+        <main class="viewer-container">
+            <!-- 仿 macOS 視窗頂部 -->
+            <div class="viewer-header">
+                <div class="window-controls">
+                    <div class="dot red"></div>
+                    <div class="dot yellow"></div>
+                    <div class="dot green"></div>
+                </div>
+                <div class="viewer-title">preview - localhost:8080</div>
+            </div>
+            <!-- iframe 的 name 屬性對應 a 標籤的 target -->
+            <iframe name="viewer" src="ex1/index.html" title="內容預覽"></iframe>
+        </main>
+    </div>
+</body>
+</html>
